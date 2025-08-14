@@ -1,0 +1,194 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SafeData — Risk & Utility Report</title>
+        <style>
+            :root {
+                --bg-color: #f8f9fa;
+                --card-bg: #ffffff;
+                --text-color: #343a40;
+                --heading-color: #212529;
+                --primary-color: #007bff;
+                --success-color: #28a745;
+                --warning-color: #ffc107;
+                --danger-color: #dc3545;
+                --light-gray: #e9ecef;
+                --border-color: #dee2e6;
+                --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                --border-radius: 12px;
+                --box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            }
+            body { font-family: var(--font-family); background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 24px; }
+            .container { max-width: 960px; margin: auto; }
+            header { text-align: center; margin-bottom: 32px; }
+            header h1 { color: var(--heading-color); margin: 0; font-size: 2.25rem; }
+            header .subtitle { font-size: 1rem; color: #6c757d; }
+            .card { background: var(--card-bg); border-radius: var(--border-radius); box-shadow: var(--box-shadow); padding: 24px; margin-bottom: 24px; }
+            h2 { color: var(--heading-color); margin-top: 0; margin-bottom: 16px; font-size: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+            .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+            .stat-card { text-align: center; padding: 20px; background: #fdfdff; border: 1px solid var(--border-color); border-radius: var(--border-radius); }
+            .stat-card .value { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); }
+            .stat-card .label { font-size: 1rem; color: #6c757d; margin-top: 8px; }
+            .chart-container { position: relative; width: 150px; height: 150px; margin: 0 auto; }
+            .chart-container .chart-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem; font-weight: 700; }
+            .donut-chart { transform: rotate(-90deg); }
+            .donut-chart circle { fill: none; stroke-width: 12; }
+            .donut-chart .background { stroke: var(--light-gray); }
+            .donut-chart .foreground { stroke: var(--danger-color); stroke-dasharray: 86.07963870836033 39.58406743523139; transition: stroke-dasharray 1s ease-in-out; }
+            .metric-list { list-style-type: none; padding: 0; }
+            .metric-list li { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--light-gray); }
+            .metric-list li:last-child { border-bottom: none; }
+            .metric-list .metric-name { font-weight: 500; }
+            .metric-list .metric-value { font-weight: 700; font-size: 1.1rem; color: var(--primary-color); }
+            .metric-list .metric-help { font-size: 0.85rem; color: #6c757d; margin-top: 2px; }
+            .privacy-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+            .privacy-table th, .privacy-table td { border: 1px solid var(--border-color); padding: 12px; text-align: left; }
+            .privacy-table th { background-color: #f8f9fa; }
+            .tag { padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; color: #fff; }
+            .tag.low { background-color: var(--success-color); }
+            .tag.medium { background-color: var(--warning-color); color: #212529; }
+            .tag.high { background-color: var(--danger-color); }
+            .file-list { list-style: none; padding: 0; }
+            .file-list li { background-color: #f8f9fa; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 8px; font-family: monospace; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>SafeData Report</h1>
+                <p class="subtitle">Risk Analysis & Privacy Enhancement | Generated: 2025-08-14 12:15:31</p>
+            </header>
+
+            <div class="card">
+                <h2>Executive Summary</h2>
+                <div class="grid">
+                    <div class="stat-card">
+                        <div class="chart-container">
+                            <svg width="150" height="150" viewBox="0 0 50 50" class="donut-chart">
+                                <circle class="background" cx="25" cy="25" r="20"></circle>
+                                <circle class="foreground" cx="25" cy="25" r="20"></circle>
+                            </svg>
+                            <div class="chart-value" style="color: var(--danger-color);">68.5%</div>
+                        </div>
+                        <div class="label">of Records Re-identified</div>
+                        <p style="font-size:0.9rem; color: #6c757d;">685 out of 1,000 records were linked to the auxiliary dataset.</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="value" style="color: var(--success-color);">100.0%</div>
+                        <div class="label">Re-identification Precision</div>
+                        <p style="font-size:0.9rem; color: #6c757d;">Of the records flagged as re-identified, this many were confirmed as correct via ground truth.</p>
+                    </div>
+                     <div class="stat-card">
+                        <div class="value">7,624</div>
+                        <div class="label">Candidate Pairs Analyzed</div>
+                        <p style="font-size:0.9rem; color: #6c757d;">Blocking reduced potential comparisons to this number, from a possible 1,000,000 combinations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Risk Score Distribution</h2>
+                <p>Each record in the microdata was assigned a risk score. The chart below shows how many records fall into each risk category based on these scores.</p>
+                
+        <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <div style="width: 100px; font-weight: 500;">Low</div>
+            <div style="flex-grow: 1; background: var(--light-gray); border-radius: 4px; overflow: hidden;">
+                <div style="width: 31%; background-color: var(--success-color); text-align: right; padding: 4px 8px; color: white; min-width: 30px;">
+                    31%
+                </div>
+            </div>
+            <div style="width: 80px; text-align: right; font-family: monospace; color: #6c757d;">314</div>
+        </div>
+        
+
+        <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <div style="width: 100px; font-weight: 500;">Medium</div>
+            <div style="flex-grow: 1; background: var(--light-gray); border-radius: 4px; overflow: hidden;">
+                <div style="width: 0%; background-color: var(--warning-color); text-align: right; padding: 4px 8px; color: white; min-width: 30px;">
+                    0%
+                </div>
+            </div>
+            <div style="width: 80px; text-align: right; font-family: monospace; color: #6c757d;">1</div>
+        </div>
+        
+
+        <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <div style="width: 100px; font-weight: 500;">High</div>
+            <div style="flex-grow: 1; background: var(--light-gray); border-radius: 4px; overflow: hidden;">
+                <div style="width: 68%; background-color: var(--danger-color); text-align: right; padding: 4px 8px; color: white; min-width: 30px;">
+                    68%
+                </div>
+            </div>
+            <div style="width: 80px; text-align: right; font-family: monospace; color: #6c757d;">685</div>
+        </div>
+        
+                <div style="display: flex; justify-content: space-around; font-size: 0.9em; margin-top: 10px; flex-wrap: wrap;">
+                    <span style="padding: 5px;"><span class="tag low">Low Risk</span> &lt; 0.75</span>
+                    <span style="padding: 5px;"><span class="tag medium">Medium Risk</span> 0.75 - 0.90</span>
+                    <span style="padding: 5px;"><span class="tag high">High Risk</span> &ge; 0.90</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Model Performance</h2>
+                <p>The linkage model's performance on the test data. Model was <strong>loaded from file</strong> for this run.</p>
+                <ul class="metric-list">
+                    <li>
+                        <div>
+                            <div class="metric-name">AUC (Area Under Curve)</div>
+                            <div class="metric-help">Overall model quality. 1.0 is perfect.</div>
+                        </div>
+                        <div class="metric-value">0.9998</div>
+                    </li>
+                    <li>
+                        <div>
+                            <div class="metric-name">Precision @ Threshold</div>
+                            <div class="metric-help">Of predicted links, how many were correct?</div>
+                        </div>
+                        <div class="metric-value">1.0000</div>
+                    </li>
+                    <li>
+                        <div>
+                            <div class="metric-name">Recall @ Threshold</div>
+                            <div class="metric-help">Of all true links, how many did we find?</div>
+                        </div>
+                        <div class="metric-value">0.9730</div>
+                    </li>
+                     <li>
+                        <div>
+                            <div class="metric-name">F1-Score @ Threshold</div>
+                            <div class="metric-help">A balance of Precision and Recall.</div>
+                        </div>
+                        <div class="metric-value">0.9863</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Adaptive Privacy Actions (ε=3.0)</h2>
+                <p>Based on the risk scores, the following privacy-enhancing transformations were applied to the microdata.</p>
+                <table class="privacy-table">
+                    <thead><tr><th>Risk Tier</th><th>Score</th><th>Actions Taken</th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="tag high">High Risk</span></td><td>&ge; 0.90</td><td><strong>Suppressed</strong> Last Name, <strong>Generalized</strong> DOB to Year and ZIP to 3-digits, applied <strong>stronger</strong> noise to Age.</td></tr>
+                        <tr><td><span class="tag medium">Medium Risk</span></td><td>0.75 - 0.90</td><td><strong>Generalized</strong> DOB to Month and ZIP to 4-digits, applied <strong>standard</strong> noise to Age.</td></tr>
+                        <tr><td><span class="tag low">Low Risk</span></td><td>&lt; 0.75</td><td>No changes applied to preserve data utility.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Generated Files</h2>
+                <ul class="file-list">
+                    <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>reidentified_records.csv</li>
+                    <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>protected_microdata.csv</li>
+                    <li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>metrics.json</li>
+                </ul>
+            </div>
+        </div>
+    </body>
+    </html>
+    

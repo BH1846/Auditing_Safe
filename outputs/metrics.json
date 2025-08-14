@@ -1,0 +1,22 @@
+{
+  "n_micro": 1000,
+  "n_aux": 1000,
+  "n_pairs": 7624,
+  "model_trained": false,
+  "threshold": 1.0,
+  "n_reidentified": 685,
+  "precision_reid": 1.0,
+  "model_metrics": {
+    "precision@thr": 1.0,
+    "recall@thr": 0.9730113636363636,
+    "f1@thr": 0.986321094312455,
+    "auc": 0.9997503941145559
+  },
+  "epsilon": 3.0,
+  "run_datetime": "2025-08-14 12:15:31",
+  "risk_counts": {
+    "high": 685,
+    "medium": 1,
+    "low": 314
+  }
+}
